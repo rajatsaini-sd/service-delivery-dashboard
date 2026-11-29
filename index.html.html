@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Service Delivery | Operating Model</title>
+<style>
+:root{--navy:#17324d;--blue:#245477;--ink:#263746;--muted:#617386;--line:#d8e1e9;--bg:#f4f7fa;--white:#fff;--soft:#eaf1f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}
+header{background:var(--navy);color:#fff;padding:24px max(22px,calc((100vw - 1120px)/2))}
+.brand{display:flex;gap:13px;align-items:center}.mark{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:800}
+.kicker{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;opacity:.8}header h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:22px 0 8px}header p{max-width:780px;margin:0;color:#d9e4ed}
+.shell{max-width:1120px;margin:22px auto;padding:0 18px 50px;display:grid;grid-template-columns:230px 1fr;gap:20px}
+nav,.panel,.chapter{background:var(--white);border:1px solid var(--line);border-radius:15px}
+nav{padding:12px;height:max-content;position:sticky;top:14px}nav button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:11px 12px;border-radius:9px;color:var(--ink);cursor:pointer;font-size:14px}
+nav button.active{background:var(--soft);color:var(--navy);font-weight:700}main{min-width:0}.chapter{padding:24px;min-height:570px}.eyebrow{color:var(--blue);font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:11px}
+h2{color:var(--navy);font-size:25px;line-height:1.2;margin:7px 0 12px}h3{font-size:17px;color:var(--navy);margin:22px 0 8px}p{margin:8px 0 13px}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.card{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}.card b{display:block;color:var(--navy);margin-bottom:5px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pill{background:var(--soft);color:var(--navy);padding:7px 11px;border-radius:30px;font-size:13px;font-weight:700}
+.tabs,.controls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.tabs button,.controls button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 13px;cursor:pointer;color:var(--navy);font-weight:600}.tabs button.active{background:var(--navy);color:#fff}
+.detail{background:#f7f9fb;border-left:4px solid var(--blue);padding:14px 16px;border-radius:8px;margin:12px 0}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0}.step{border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 14px;min-width:120px;text-align:center;font-weight:700;color:var(--navy);cursor:pointer}.step.active{background:var(--navy);color:#fff}.arrow{color:#8092a3}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:var(--blue);color:#fff}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:9px 0;background:#fff}summary{font-weight:700;color:var(--navy);cursor:pointer}
+.progress{height:5px;background:#e3eaf0}.progress span{display:block;height:5px;background:#5d8caf;width:14.28%;transition:width .2s}
+footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.shell{grid-template-columns:1fr}nav{position:static;display:grid;grid-template-columns:1fr 1fr}.chapter{padding:18px}.grid{grid-template-columns:1fr}}
+@media print{body{background:#fff}.shell{display:block;max-width:none;margin:0}nav,.controls,.progress{display:none!important}.chapter{border:0;min-height:0;page-break-after:always}.chapter[hidden]{display:block!important}header{padding:20px}.panel{border:0}}
+
+/* Lead-flow monitoring module */
+.monitor-intro{background:#eef5fa;border:1px solid #d6e4ef;border-radius:12px;padding:14px 16px;margin:14px 0}
+.monitor-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.monitor-tabs button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 13px;color:var(--navy);font-weight:700;cursor:pointer}
+.monitor-tabs button.active{background:var(--navy);color:#fff}
+.diagram{display:grid;gap:8px;max-width:760px;margin:18px auto}
+.flow-node{border:1px solid #8db6d8;border-radius:10px;background:#edf6ff;padding:11px 14px;text-align:center;color:#183d5b;font-weight:700;box-shadow:0 1px 2px #17324d12}
+.flow-node small{display:block;font-weight:400;color:#526a7e;margin-top:3px}
+.flow-node.source{background:#eaf3ff;border-color:#6ba4e4}.flow-node.db{background:#e8f4ff;border-color:#3f91df}.flow-node.cvl{background:#eaf8ed;border-color:#62b77a}.flow-node.delivery{background:#eaf8ed;border-color:#62b77a}.flow-node.lms{background:#145da8;color:#fff;border-color:#145da8}.flow-node.lms small{color:#e2efff}
+.flow-arrow{text-align:center;color:#71879a;font-size:18px;line-height:1}
+.flow-branch{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.flow-outcome{border:1px solid #e5a2a8;background:#fff0f1;border-radius:9px;padding:10px;text-align:center;color:#8c2933;font-size:13px}
+.flow-outcome.good{border-color:#8cc89c;background:#effaf1;color:#24683a}
+.flow-question{background:#f4f0ff;border:1px solid #b7a5e8;border-radius:30px;padding:9px 12px;text-align:center;color:#493b83;font-weight:700}
+.monitor-stage-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
+.monitor-stage-list button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px;text-align:left;color:var(--navy);cursor:pointer;font-weight:600}
+.monitor-stage-list button.active{border-color:var(--blue);background:var(--soft);box-shadow:inset 0 0 0 1px var(--blue)}
+.monitor-detail{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fbfcfd;min-height:190px}
+.monitor-detail h3{margin:0 0 8px}.monitor-detail ul{padding-left:20px;margin:7px 0}.owner-tag{display:inline-block;background:#eaf1f6;color:#214b6a;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:700;margin:3px 4px 3px 0}
+.warning-public{border-left:4px solid #c58b2b;background:#fff8e9;padding:12px 14px;border-radius:8px;margin:14px 0;color:#684b18}
+@media(max-width:760px){.monitor-stage-list{grid-template-columns:1fr 1fr}.flow-branch{grid-template-columns:1fr}}
+
+</style></head>
+<body>
+<header>
+ <div class="brand"><div class="mark">SD</div><div><div class="kicker">Operating model</div><div>Service Delivery</div></div></div>
+ <h1>Business Workflows, Operating Contribution &amp; Impact</h1>
+ <p>A guided view of how Service Delivery connects business planning, campaign operations, fulfilment, analytics and continuous improvement.</p>
+</header>
+<div class="progress"><span id="bar"></span></div>
+<div class="shell">
+<nav id="nav">
+<button class="active" data-go="0">1. SD at a glance</button>
+<button data-go="1">2. Three business workflows</button>
+<button data-go="2">3. Lead flow monitoring &amp; debugging</button>
+<button data-go="3">4. Campaign onboarding to delivery</button>
+<button data-go="4">5. API &amp; LD ownership</button>
+<button data-go="5">6. Campaign operations &amp; controls</button>
+<button data-go="6">7. Transformation &amp; initiatives</button>
+<button data-go="7">8. Business impact</button>
+</nav>
+<main>
+<section class="chapter" data-ch="0">
+<div class="eyebrow">01 / Function overview</div><h2>What Service Delivery does</h2>
+<p>Service Delivery (SD) is the operations and analytics function that helps convert business and marketing plans into executable, measurable outcomes. It combines planning support, campaign execution, fulfilment monitoring, data analysis and continuous optimization.</p>
+<div class="grid">
+<div class="card"><b>Enterprise</b>Validates business plans, checks feasibility and provides organization-wide data and analysis for proposals and planning decisions.</div>
+<div class="card"><b>CPS</b>Translates campaign objectives into delivery requirements and supports readiness, lead allocation, tracking and fulfilment.</div>
+<div class="card"><b>NCBD</b>Supports marketing planning, activation, optimization and control using sales and organizational data.</div>
+</div>
+<h3>Portfolio coverage</h3>
+<div class="pills"><span class="pill">Enterprise – Cars</span><span class="pill">Enterprise – Bikes</span><span class="pill">NCBD</span><span class="pill">CPS – across all New Auto Platforms</span></div>
+<h3>Team structure</h3><p>A 12-member Service Delivery team supports these three sub-functions through shared operational and analytical capabilities, aligned to their different business workflows.</p>
+</section>
+<section class="chapter" data-ch="1" hidden>
+<div class="eyebrow">02 / Business workflows</div><h2>Three workflows, shared SD capabilities</h2>
+<div class="tabs"><button class="active" data-tab="enterprise">Enterprise</button><button data-tab="cps">CPS</button><button data-tab="ncbd">NCBD</button></div>
+<div id="workflow" class="detail"></div>
+<table><thead><tr><th>Stage</th><th>SD contribution</th><th>Business outcome</th></tr></thead><tbody id="workflowRows"></tbody></table>
+</section>
+<section class="chapter" data-ch="7" hidden>
+<div class="eyebrow">03 / Lead flow monitoring &amp; debugging</div>
+<h2>Lead flow monitoring &amp; debugging</h2>
+<p>This consolidated section combines the end-to-end lead journey with operational monitoring and technical debugging. It follows the actual system routing in the supplied workflow and shows the SD checks, evidence, exception handling and resolution ownership at every stage.</p>
+<div class="warning-public"><b>Public access notice:</b> This repository and GitHub Pages site are public. The technical view below exposes internal database/table names and operational debugging logic to anyone with the URL. Do not add credentials, personal data, customer-level records or secrets. If this level of detail is not approved for public disclosure, move the technical view to an internally hosted, access-controlled location.</div>
+<div class="monitor-tabs"><button class="active" data-monitor-view="business">Business view</button><button data-monitor-view="technical">Technical &amp; debugging view</button></div>
+<div id="businessView">
+<div class="monitor-intro"><b>End-to-end lead journey</b><br>Lead generated at Website / Platform → CRM account and lead intake → process_lead validation and rule-list decision → Failed Leads direct route or CVL verification route → dealer.verified_lead → pack-rule evaluation → Dealer / OEM trigger → LMS visibility.<br><br><b>SD operating lens:</b> At each hand-off, SD checks lead receipt, status transitions, eligibility and business-rule outcomes; validates brand/model and geography/dealer mapping, lead-type priority and outlet capacity where applicable; reconciles downstream counts; and tracks exceptions through RCA and closure.</div>
+<div class="diagram" aria-label="Business lead flow">
+<div class="flow-node source">Website / Platform<small>Lead generation and submission</small></div><div class="flow-arrow">↓</div>
+<div class="flow-node db">CRM_new DB<small>crm_new.account → crm_new.leads → crm_new.process_lead</small></div>
+<div class="detail"><b>Process-lead outcome:</b> Leads are marked failed/pushed at the process_lead stage. The list-rule decision determines whether the lead also enters CVL; it does not mean that the no-list-found branch stops before the dealer stage.</div>
+<div class="flow-arrow">↓</div><div class="flow-question">List rule found in process_lead?</div>
+<div class="flow-branch">
+  <div class="flow-outcome"><b>No → Failed Leads</b><br><small>No list rule found. This branch continues directly to dealer.verified_lead for pack-rule evaluation.</small><div class="flow-arrow">↓</div><span class="owner-tag">Continues to dealer stage</span></div>
+  <div class="flow-outcome good"><b>Yes → CVL Campaign</b><br><small>Call verification</small><div class="flow-arrow">↓</div><div class="flow-question">Lead verified?</div><div class="flow-branch"><div class="flow-outcome"><b>No → CVL Queue</b><br><small>Remains not verified; eventually closed. Does not proceed to dealer stage.</small></div><div class="flow-outcome good"><b>Yes → LT 1002</b><br><small>Then moves to dealer.verified_lead</small></div></div></div>
+</div>
+<div class="flow-arrow">↓</div><div class="flow-node db">dealer.verified_lead<small>Both paths converge here: (1) Failed Leads / no list found, and (2) CVL verified with LT 1002. Pack rules are evaluated for leads reaching this stage.</small></div><div class="flow-arrow">↓</div>
+<div class="flow-question">Pack rule matched?</div>
+<div class="flow-branch"><div class="flow-outcome"><b>No → Remains in dealer.verified_lead</b><br><small>Rule Error is analysed by SD; DNF remains as it is</small></div><div class="flow-outcome good"><b>Yes → Triggered to Dealer / OEM</b></div></div>
+<div class="flow-arrow">↓</div><div class="flow-node lms">LMS<small>All delivered leads visible</small></div>
+</div>
+<div class="detail"><b>Important routing rule:</b> A lead with no list rule is marked under Failed Leads, but it still flows into dealer.verified_lead for pack-rule evaluation. A lead with a list rule enters CVL; only a verified CVL lead receives LT 1002 and then joins dealer.verified_lead. An unverified lead stays in the CVL Queue and is eventually closed.</div>
+</div>
+<div id="technicalView" hidden>
+<div class="monitor-intro"><b>Technical checkpoints</b><br>Use the stage selector below to review what SD checks, what evidence to inspect, common failure patterns and who executes the fix.</div>
+<div class="monitor-stage-list" id="monitorStageList">
+<button class="active" data-monitor-stage="0">1. Website / Platform</button>
+<button data-monitor-stage="1">2. crm_new.account</button>
+<button data-monitor-stage="2">3. crm_new.leads</button>
+<button data-monitor-stage="3">4. crm_new.process_lead</button>
+<button data-monitor-stage="4">5. Rule-list decision</button>
+<button data-monitor-stage="5">6. CVL Campaign</button>
+<button data-monitor-stage="6">7. CVL Queue / verification</button>
+<button data-monitor-stage="7">8. LT 1002</button>
+<button data-monitor-stage="8">9. dealer.verified_lead</button>
+<button data-monitor-stage="9">10. Pack-rule evaluation</button>
+<button data-monitor-stage="10">11. Dealer / OEM trigger</button>
+<button data-monitor-stage="11">12. LMS reconciliation</button>
+</div>
+<div class="monitor-detail" id="monitorStageDetail" aria-live="polite"></div>
+<h3>Exception handling and ownership</h3>
+<table><thead><tr><th>Exception / status</th><th>SD action</th><th>Execution owner</th></tr></thead><tbody>
+<tr><td>No list found → Failed Leads → dealer.verified_lead</td><td>Confirm Failed Leads status and verify that the same lead continues into dealer.verified_lead for pack-rule evaluation.</td><td>SD monitors and validates routing; Technology Team fixes technical routing defects.</td></tr>
+<tr><td>process_lead status = Failed / pushed</td><td>Trace the lead through the list-rule decision. When no list rule is found, confirm Failed Leads status and downstream arrival in dealer.verified_lead.</td><td>SD validates business flow and performs RCA; Technology Team handles code/database changes.</td></tr>
+<tr><td>CVL not verified</td><td>Monitor queue ageing and call-verification outcomes. Leads remain in CVL Queue and are eventually closed.</td><td>SD monitors the operational queue; relevant calling / campaign operations follow the agreed process.</td></tr>
+<tr><td>Rule Error</td><td>Further analyse the rule error, identify the underlying mapping or rule issue and coordinate correction.</td><td>SD owns analysis and RCA; Technology Team makes technical changes; NAD changes pack configuration only.</td></tr>
+<tr><td>DNF</td><td>Record and monitor as DNF; it remains as it is and is not treated as a Rule Error for SD investigation.</td><td>SD monitors and reports; no corrective change is assumed.</td></tr>
+<tr><td>Triggered but not visible in LMS</td><td>Reconcile trigger evidence against LMS visibility and isolate the point of failure.</td><td>SD owns monitoring and coordination; Technology Team handles technical/API fixes.</td></tr>
+</tbody></table>
+<div class="detail"><b>Ownership boundary:</b> SD monitors every stage, analyses exceptions, performs RCA, coordinates teams, validates outcomes and tracks closure. The Technology Team performs all technical code, database and process changes. NAD makes pack changes only.</div>
+</div>
+</section>
+
+
+<section class="chapter" data-ch="8" hidden>
+<div class="eyebrow">04 / Campaign lifecycle</div>
+<h2>Campaign onboarding to delivery</h2>
+<p>This workflow documents how Service Delivery converts a Business / Sales requirement into an executable campaign, completes operational and technical readiness, coordinates any additional Marketing generation, and monitors lead generation through delivery.</p>
+<div class="monitor-tabs"><button class="active" data-campaign-view="flow">Campaign flow</button><button data-campaign-view="responsibility">Roles &amp; operating checks</button></div>
+<div id="campaignFlowView">
+<div class="monitor-intro"><b>Campaign entry points:</b> New campaign onboarding and existing campaign renewal / extension / modification. Requirements are received from Business / Sales through formal email.</div>
+<div class="monitor-stage-list" id="campaignStageList">
+<button class="active" data-campaign-stage="0">1. Requirement onboarding</button>
+<button data-campaign-stage="1">2. Feasibility validation</button>
+<button data-campaign-stage="2">3. Campaign planning</button>
+<button data-campaign-stage="3">4. Setup &amp; readiness</button>
+<button data-campaign-stage="4">5. Organic feasibility decision</button>
+<button data-campaign-stage="5">6. Marketing handover</button>
+<button data-campaign-stage="6">7. Parallel coordination</button>
+<button data-campaign-stage="7">8. Delivery monitoring &amp; recovery</button>
+</div>
+<div class="monitor-detail" id="campaignStageDetail" aria-live="polite"></div>
+<div class="diagram" aria-label="Campaign onboarding to delivery flow">
+<div class="flow-node source">Business / Sales<small>New campaign, renewal, extension or modification</small></div><div class="flow-arrow">↓ Formal email</div>
+<div class="flow-node db">SD campaign onboarding<small>Client/OEM · objective · volume/target · duration · models/geography · dealer/outlet mapping · delivery &amp; verification needs</small></div><div class="flow-arrow">↓</div>
+<div class="flow-node db">Requirement validation &amp; feasibility<small>Lead supply · coverage · lead types · capacity · technical feasibility</small></div><div class="flow-arrow">↓</div>
+<div class="flow-node db">Campaign planning<small>Monthly/daily targets · sources/lead types · model/city/dealer allocation · limits · timelines · verification · run-rate/recovery</small></div><div class="flow-arrow">↓</div>
+<div class="flow-node db">Operational &amp; technical setup<small>Pack creation/modification · dealer mapping · lead/source mapping · daily limits · API integration/testing · bot/CC readiness · test lead validation</small></div><div class="flow-arrow">↓ Setup completed</div>
+<div class="flow-question">Can the requirement be fulfilled organically?</div>
+<div class="flow-branch"><div class="flow-outcome good"><b>Yes</b><br><small>Proceed with the planned campaign delivery using organic lead supply.</small></div><div class="flow-outcome"><b>No</b><br><small>Only after setup is complete, SD shares the additional lead-generation requirement with Marketing.</small></div></div>
+<div class="flow-arrow">↓ If additional generation is needed</div>
+<div class="flow-node lms">Marketing response<small>Existing / renewal: starts generation right away · New campaign: shares generation feasibility</small></div><div class="flow-arrow">↓ New campaign: in parallel</div>
+<div class="flow-branch"><div class="flow-outcome good"><b>Marketing</b><br><small>Generally starts campaigns to generate the feasible volume.</small></div><div class="flow-outcome"><b>SD + Business / Sales</b><br><small>Discuss volume options and explore alternatives such as AI Calling and WhatsApp Blast.</small></div></div>
+<div class="flow-arrow">↓</div><div class="flow-node db">Campaign delivery monitoring<small>All campaigns: generation vs target · CRM receipt · processing · dealer/OEM delivery · exceptions · recovery</small></div>
+</div>
+<div class="detail"><b>Sequence guardrail:</b> Marketing requirement is shared only after campaign setup is completed, including pack creation and API testing. For a new campaign, Marketing generation feasibility and SD's discussion with Business/Sales run in parallel; do not model the SD discussion as a prerequisite for Marketing activation.</div>
+</div>
+<div id="campaignResponsibilityView" hidden>
+<h3>Role clarity</h3>
+<table><thead><tr><th>Team</th><th>Responsibility in campaign lifecycle</th></tr></thead><tbody>
+<tr><td>Service Delivery</td><td>Receives and validates the requirement; checks feasibility; plans delivery; defines business requirements; coordinates setup and testing; confirms readiness; shares additional generation needs with Marketing; monitors generation and delivery; investigates shortfalls, performs RCA and coordinates recovery.</td></tr>
+<tr><td>Marketing</td><td>For existing / renewal campaigns, starts additional generation right away when the requirement is received. For new campaigns, shares generation feasibility and generally starts campaigns to generate the feasible volume.</td></tr>
+<tr><td>Business / Sales</td><td>Initiates new campaigns and renewals / modifications; receives SD's feasibility and delivery discussions; aligns on options and revised volumes where required.</td></tr>
+<tr><td>Technology Team</td><td>Handles technical implementation, API integration/testing support, code, database and process changes.</td></tr>
+<tr><td>NAD</td><td>Handles pack creation/modification and pack-level configuration changes only.</td></tr>
+</tbody></table>
+<h3>SD's campaign monitoring checklist</h3>
+<div class="grid">
+<div class="card"><b>Generation</b>Marketing-generated leads vs agreed generation target.</div>
+<div class="card"><b>CRM intake</b>Leads received in CRM vs leads generated.</div>
+<div class="card"><b>Processing</b>Lead processing status and exceptions.</div>
+<div class="card"><b>Delivery</b>Leads delivered to Dealer / OEM vs campaign delivery target.</div>
+<div class="card"><b>Exceptions</b>Failed leads, DNF, Rule Errors and other delivery gaps.</div>
+<div class="card"><b>Recovery</b>RCA, coordination with relevant teams, alternative options and Business/Sales updates.</div>
+</div>
+<div class="detail"><b>Monitoring applies to all campaigns</b>—not only campaigns with additional Marketing generation. SD monitors lead generation and lead delivery as separate measures.</div>
+</div>
+</section>
+
+
+<section class="chapter" data-ch="3" hidden>
+<div class="eyebrow">04 / Ownership and interfaces</div><h2>API integration &amp; Lead Distribution ownership</h2>
+<p>SD owns the business lifecycle of client API integrations and LD workflows, from requirement definition through go-live validation and ongoing operational control.</p>
+<div class="grid">
+<div class="card"><b>SD business ownership</b>Requirements, business logic, field mapping, validation conditions, workflow design, coordination, business testing, UAT, go-live validation, monitoring and issue closure.</div>
+<div class="card"><b>Technology / NAD execution</b>Technology Team: technical coding, database and process changes. NAD: pack configuration changes only.</div>
+</div>
+<h3>Lead Distribution business rules</h3>
+<div class="pills"><span class="pill">Lead eligibility</span><span class="pill">Brand / model mapping</span><span class="pill">City / pincode / dealer mapping</span><span class="pill">Lead-type priority</span><span class="pill">Organic / paid classification</span><span class="pill">HI / LI allocation</span><span class="pill">Daily limits &amp; outlet capacity</span><span class="pill">No-demand / duplicate / failed-lead handling</span></div>
+<div class="detail"><b>Ownership boundary:</b> SD owns the business workflow end to end and validates that implementation meets business requirements. Technology Team performs technical coding, database and process changes; NAD makes pack configuration changes only.</div>
+</section>
+<section class="chapter" data-ch="4" hidden>
+<div class="eyebrow">06 / Operating discipline</div><h2>Campaign operations &amp; controls</h2>
+<div class="grid">
+<div class="card"><b>Planning and readiness</b>Validate requirements, check operational feasibility and coordinate activation readiness.</div>
+<div class="card"><b>Delivery and fulfilment</b>Monitor plan vs actual, delivery run-rate, fulfilment, pack/routing health and material gaps.</div>
+<div class="card"><b>Performance analytics</b>Provide reporting, lead-quality analysis, trend visibility, forecasts and recommendations.</div>
+<div class="card"><b>Issue resolution</b>Identify delivery or lead-flow issues, coordinate corrective action and track closure.</div>
+<div class="card"><b>Optimization and governance</b>Use campaign, sales and operational data to improve allocation, marketing requirements and process efficiency.</div>
+<div class="card"><b>Monthly planning cycle</b>Plan → Translate → Activate → Optimize → Feed forward into the next planning cycle.</div>
+</div>
+<h3>Monthly planning cycle</h3><div class="flow"><span class="step">Plan</span><span class="arrow">→</span><span class="step">Translate</span><span class="arrow">→</span><span class="step">Activate</span><span class="arrow">→</span><span class="step">Optimize</span><span class="arrow">→</span><span class="step">Feed forward</span></div>
+</section>
+<section class="chapter" data-ch="5" hidden>
+<div class="eyebrow">07 / Continuous improvement</div><h2>Transformation initiatives &amp; platforms</h2>
+<details open><summary>Lead optimization and pack consolidation</summary>Improving lead-type prioritization, outlet capacity use and pack allocation to support lead quality and fulfilment.</details>
+<details><summary>AI Bot / Uservox and Tata lead validation</summary>Using AI calling, lead verification and transcript/QC analysis to improve lead validation and qualification.</details>
+<details><summary>Renault AI vs CC and TVS AI Bot</summary>Assessing AI-led and calling-led workflows, verification quality and downstream outcomes.</details>
+<details><summary>Reporting automation and lead-quality analysis</summary>Automating recurring reporting and data-backed lead-quality analysis to improve turnaround and consistency.</details>
+<details><summary>Lead Processing TAT and LD Recovery</summary>Improving visibility of lead movement, processing delays, failed leads and recovery opportunities.</details>
+<details><summary>PCAP / Cross-sell engine</summary>Developing reusable pack-creation and similar-model allocation logic.</details>
+<details><summary>Toyota DRR and pack requirements</summary>Monitoring zone-level and overall DRR through a parent-group technology solution. SD defines PPL, PL, fuel type and LOB requirements; NAD updates these in pack configuration through UTMs.</details>
+<h3>Platforms and analytical support</h3>
+<div class="grid">
+<div class="card"><b>NCD Fulfilment &amp; Intelligence Dashboard</b>Fulfilment visibility, pack-mapping issues and additional delivery opportunities.</div>
+<div class="card"><b>NCD Revenue &amp; Spends Platform</b>Campaign spends and gross-margin visibility for marketing and business decisions.</div>
+<div class="card"><b>NCD Lead Quality / Grievance Dashboard</b>Lead-quality tickets and operational steps through closure.</div>
+</div>
+<div class="detail"><b>Additional reporting:</b> Freshdesk ticket-flow, TAT, SLA and first-response visibility. Portfolio analysis includes Ola pin-code eligibility, Hero CPS lead-flow/API triggers, Royal Enfield organic lead analysis, retail attribution, campaign projections and routing RCA.</div>
+</section>
+<section class="chapter" data-ch="6" hidden>
+<div class="eyebrow">08 / Outcomes</div><h2>Business impact areas</h2>
+<p>Service Delivery helps create a stronger connection between business intent and operational execution.</p>
+<div class="grid">
+<div class="card"><b>Delivery reliability</b>Clearer execution tracking, fulfilment visibility and faster identification of gaps.</div>
+<div class="card"><b>Lead quality</b>Lead validation, quality analysis and improved allocation decisions.</div>
+<div class="card"><b>Operational efficiency</b>Better pack efficiency, processing visibility, automation and issue prevention.</div>
+<div class="card"><b>Business control</b>More informed marketing and revenue decisions through spend, performance and planning analysis.</div>
+<div class="card"><b>Governance</b>Defined business ownership, coordinated implementation and ongoing monitoring.</div>
+<div class="card"><b>Continuous improvement</b>Data-backed recommendations and structured recovery of operational exceptions.</div>
+</div>
+<div class="detail"><b>Core message:</b> SD owns the business process and operational outcome lifecycle; Technology/NAD teams implement the technical changes required to enable it.</div>
+</section>
+
+<div class="controls"><button id="prev">← Previous</button><button id="next">Next →</button><button onclick="window.print()">Print / Save PDF</button></div>
+<footer><span>Service Delivery | Operating Model</span><span id="count">1 / 8</span></footer>
+</main></div>
+<script>
+const chapters=[...document.querySelectorAll('.chapter')], nav=[...document.querySelectorAll('nav button')];let current=0;
+function go(i){current=Math.max(0,Math.min(chapters.length-1,i));chapters.forEach((x,n)=>x.hidden=n!==current);nav.forEach((x,n)=>x.classList.toggle('active',n===current));document.getElementById('bar').style.width=((current+1)/chapters.length*100)+'%';document.getElementById('count').textContent=(current+1)+' / '+chapters.length;document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===chapters.length-1}
+nav.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));document.getElementById('prev').onclick=()=>go(current-1);document.getElementById('next').onclick=()=>go(current+1);
+const workflows={
+enterprise:{intro:'Enterprise: SD validates business plans, checks feasibility and provides organization-wide data and analysis to support proposals and planning.',rows:[['Planning','Review business plans, validate requirements and provide data for proposals and feasibility.','Better-informed proposals'],['Activation','Coordinate operational readiness and delivery requirements for agreed campaigns.','Readiness for execution'],['Monitoring','Track campaign health, delivery and fulfilment against plans; highlight gaps and risks.','Visibility of commitments'],['Optimization','Analyze trends and provide data-backed inputs to improve proposals and execution.','Stronger execution']]},
+cps:{intro:'CPS: SD translates campaign objectives into delivery requirements and supports campaign readiness, lead allocation, tracking and fulfilment.',rows:[['Planning','Translate campaign objectives and delivery requirements into an executable plan.','Clear delivery expectations'],['Activation','Coordinate campaign setup, lead allocation and fulfilment readiness.','Campaign readiness'],['Monitoring','Track lead generation, delivery, daily run-rate, fulfilment and exceptions.','Delivery visibility'],['Optimization','Identify delivery gaps, lead-quality issues and allocation opportunities.','Corrective action']]},
+ncbd:{intro:'NCBD: SD works with the business on marketing planning, activation, optimization and control using sales and organizational data.',rows:[['Planning','Shape marketing requirements using sales data, lead needs and campaign performance.','Informed marketing plan'],['Activation','Support marketing activation and reflect agreed requirements in campaign operations.','Controlled activation'],['Monitoring','Monitor marketing activity, lead supply, campaign performance and spend alignment.','Marketing control'],['Optimization','Use sales and campaign data to optimize requirements, activation and ongoing controls.','Improved decisions']]}}
+function renderWorkflow(key){const w=workflows[key];document.getElementById('workflow').textContent=w.intro;document.getElementById('workflowRows').innerHTML=w.rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===key))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>renderWorkflow(b.dataset.tab));renderWorkflow('enterprise');
+const monitorStages=[
+{title:'Website / Platform',db:'Lead source / platform submission (source diagram does not specify a table)',checks:['Confirm the expected campaign/source is active and the lead submission has reached the intake boundary.','Compare submitted volume with CRM intake for the same cohort and time window.'],evidence:['Source-side submission reference and timestamp, where available.','CRM receipt count for the matching cohort.'],issues:['Lead generated at source but absent from CRM intake.','Unexpected volume gap between source and CRM.'],action:'SD validates the source-to-CRM gap and shares evidence. Technology Team investigates integration or ingestion defects.'},
+{title:'crm_new.account',db:'crm_new.account',checks:['Confirm new/existing account creation as shown in the process diagram.','Review the immediate-push / cooling-period behaviour and timestamp tracking described in the diagram.'],evidence:['Account creation status.','Lead/account identifiers and created timestamp.'],issues:['Account not created.','Account creation delayed beyond the expected process window.'],action:'SD identifies affected records and validates the expected timing. Technology Team investigates technical creation or processing defects.'},
+{title:'crm_new.leads',db:'crm_new.leads',checks:['Check lead status: under process, complete, or No Demand.','Confirm No Demand leads are not incorrectly treated as further-processed leads.'],evidence:['Lead status and processing timestamps.','Counts by status for the same cohort.'],issues:['Lead stuck under process.','Incorrect or unexpected No Demand classification.'],action:'SD validates business expectation and quantifies impact. Technology Team investigates status transitions or processing defects.'},
+{title:'crm_new.process_lead',db:'crm_new.process_lead',checks:['Confirm process_lead status is failed/pushed as represented in the supplied flow.','Trace the lead from process_lead into the Failed Leads branch and confirm it continues to dealer.verified_lead when no list rule is found.'],evidence:['Process status and associated rule outcome.','Lead identifier to trace the downstream record.'],issues:['Failed/pushed process_lead status.','Lead marked Failed Leads but not inserted into dealer.verified_lead.'],action:'SD analyses the business-rule outcome and documents the RCA. Technology Team implements code/database corrections.'},
+{title:'Rule-list decision',db:'List/rule lookup in the process flow (specific table not identified in the supplied diagram)',checks:['Confirm whether the rule list was found for the lead.','For no list found, confirm the lead is marked Failed Leads and still proceeds directly to dealer.verified_lead.'],evidence:['Rule-list lookup outcome.','Failed Leads cohort and matching lead identifiers.'],issues:['No list found but lead missing from dealer.verified_lead.','Unexpected lead routed to Failed Leads.'],action:'SD validates the failed status and confirms downstream arrival in dealer.verified_lead. Technology Team handles technical lookup or process defects.'},
+{title:'CVL Campaign',db:'CVL Campaign / call verification (specific storage table not identified in the supplied diagram)',checks:['Confirm eligible leads entered the CVL Campaign.','Review campaign volume and hand-off into call verification.'],evidence:['Campaign entry records and call-verification activity.','Cohort counts before and after campaign entry.'],issues:['Eligible lead not entering CVL.','Mismatch between eligible leads and campaign intake.'],action:'SD monitors campaign entry and coordinates operational investigation. Technology Team addresses technical campaign-flow defects.'},
+{title:'CVL Queue / verification',db:'CVL Queue (specific storage table not identified in the supplied diagram)',checks:['Review verified versus not-verified outcomes.','Track unverified leads remaining in the CVL Queue and their eventual closure.'],evidence:['Verification disposition and queue ageing.','Lead-level history for the CVL attempt.'],issues:['Lead remains unverified in queue.','Queue ageing or closure not following expected operations.'],action:'SD monitors queue health and reports ageing/outcomes; calling or campaign operations handle the agreed verification activity. Technology Team fixes technical queue defects.'},
+{title:'LT 1002',db:'Lead type assigned after successful CVL verification',checks:['Confirm LT 1002 is applied after successful verification, as confirmed for this process.','Trace the verified lead into dealer.verified_lead.'],evidence:['Verification result and resulting lead type.','Lead identifier and downstream record.'],issues:['Verified lead missing LT 1002.','LT 1002 applied to an unverified lead.'],action:'SD validates the business rule and sample records. Technology Team corrects technical assignment or transition defects.'},
+{title:'dealer.verified_lead',db:'dealer.verified_lead',checks:['Confirm the lead is present for pack evaluation.','Trace the lead status and lead type through the pack-rule stage.','Review leads that remain here after an unsuccessful pack-rule outcome.'],evidence:['Lead identifier, lead type and current status.','Pack evaluation outcome, where available.'],issues:['Expected lead missing from dealer.verified_lead.','Lead remains without a clear Rule Error / DNF classification.'],action:'SD performs monitoring and RCA. Technology Team fixes data/process defects; NAD updates pack configuration only.'},
+{title:'Pack-rule evaluation',db:'Pack rules / dealer pack configuration',checks:['Confirm whether a pack rule matched.','Classify the unmatched outcome as Rule Error or DNF.','SD further analyses Rule Error; DNF remains as it is.'],evidence:['Pack-rule match outcome.','Relevant model, city, lead type, dealer/outlet and pack configuration context, where applicable.'],issues:['Rule Error requiring SD analysis.','DNF outcome that remains unchanged.','Unexpected mismatch between intended and actual pack mapping.'],action:'SD owns Rule Error analysis, RCA and validation. Technology Team makes technical changes. NAD makes pack configuration changes only.'},
+{title:'Dealer / OEM trigger',db:'Dealer / OEM trigger process (specific trigger-log table not named in the supplied diagram)',checks:['Confirm only pack-matched leads proceed to Dealer / OEM.','Check trigger attempt, response and failure details where available.'],evidence:['Trigger record / request-response evidence.','Lead identifier and trigger timestamp.'],issues:['Pack matched but no trigger observed.','Trigger attempted but failed or returned an error.'],action:'SD monitors trigger outcomes and coordinates RCA. Technology Team owns API, code and integration fixes; NAD changes pack configuration only.'},
+{title:'LMS reconciliation',db:'Client / OEM LMS',checks:['Confirm triggered leads become visible in LMS.','Reconcile lead counts between successful Dealer / OEM triggers and LMS visibility.'],evidence:['Successful trigger cohort.','LMS received/visible lead records and timestamps.'],issues:['Lead triggered but not visible in LMS.','Count or timing mismatch between trigger and LMS.'],action:'SD owns reconciliation, evidence collection and closure tracking. Technology Team investigates technical delivery/API issues.'}
+];
+function renderMonitorStage(i){const d=monitorStages[i];document.getElementById('monitorStageDetail').innerHTML='<h3>'+d.title+'</h3><p><b>System / checkpoint:</b> '+d.db+'</p><div><span class="owner-tag">SD: monitor · analyse · RCA · validate · close</span><span class="owner-tag">Technology: technical fixes</span><span class="owner-tag">NAD: pack changes only</span></div><b>What SD checks</b><ul>'+d.checks.map(x=>'<li>'+x+'</li>').join('')+'</ul><b>Evidence to inspect</b><ul>'+d.evidence.map(x=>'<li>'+x+'</li>').join('')+'</ul><b>Common issue patterns</b><ul>'+d.issues.map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="detail"><b>Debugging / ownership:</b> '+d.action+'</div>';document.querySelectorAll('[data-monitor-stage]').forEach(b=>b.classList.toggle('active',+b.dataset.monitorStage===i))}
+document.querySelectorAll('[data-monitor-stage]').forEach(b=>b.addEventListener('click',()=>renderMonitorStage(+b.dataset.monitorStage)));renderMonitorStage(0);
+document.querySelectorAll('[data-monitor-view]').forEach(b=>b.addEventListener('click',()=>{const tech=b.dataset.monitorView==='technical';document.getElementById('businessView').hidden=tech;document.getElementById('technicalView').hidden=!tech;document.querySelectorAll('[data-monitor-view]').forEach(x=>x.classList.toggle('active',x===b))}));
+
+
+const campaignStages=[
+{title:'Requirement onboarding',owner:'SD receives a formal email from Business / Sales.',checks:['Entry may be a new campaign or an existing campaign renewal, extension or modification.','Capture client/OEM name, campaign objective, lead volume/target, campaign duration, target models/geography, dealer/outlet mapping, and lead delivery/verification requirements.'],decision:'Output: a documented campaign requirement for feasibility review.'},
+{title:'Requirement validation & feasibility',owner:'SD validates the requested campaign before confirming an executable plan.',checks:['Check whether requested lead volume can be generated organically.','Validate model, city, pincode and dealer/outlet coverage.','Check suitable lead types and their historical volumes.','Assess existing campaign commitments and outlet/delivery capacity.','Check feasibility of the requested delivery and verification workflow.'],decision:'Output: feasibility view and any identified supply, coverage, capacity or workflow gaps.'},
+{title:'Campaign planning',owner:'SD converts the requirement into a delivery plan.',checks:['Define monthly and daily delivery targets.','Plan lead source and lead-type allocation.','Plan model, city and dealer-wise allocation.','Set campaign dates, delivery timelines, daily limits and outlet capacity.','Define AI Bot / CC calling or other verification requirements where applicable.','Estimate delivery run-rate and shortfall recovery approach.'],decision:'Output: agreed campaign delivery plan.'},
+{title:'Setup & readiness',owner:'Complete operational and technical setup before sharing any additional Marketing requirement.',checks:['Complete pack creation/modification and dealer mapping.','Complete lead-type/source mapping and daily-limit configuration.','Coordinate API integration and testing.','Complete AI Bot / CC calling readiness where applicable.','Validate test leads and end-to-end delivery flow.'],decision:'Gate: only after setup is complete—including pack creation and API testing—does SD share an additional lead-generation requirement with Marketing.'},
+{title:'Organic feasibility decision',owner:'SD determines whether the planned campaign requirement can be fulfilled organically.',checks:['If organic supply is sufficient, proceed with the planned organic delivery.','If organic supply is insufficient, quantify the additional lead-generation requirement.','Share the additional requirement with Marketing only after operational and technical setup is complete.'],decision:'Branch: organic delivery, or additional Marketing generation.'},
+{title:'Marketing handover',owner:'Marketing response depends on whether the campaign is existing/renewal or new.',checks:['Existing / renewal campaign: Marketing starts additional lead generation right away.','New campaign: Marketing first shares the feasibility of generating the requested volume.'],decision:'New-campaign path proceeds to parallel Marketing activation and SD/Business coordination.'},
+{title:'Parallel coordination',owner:'For a new campaign, Marketing and SD work in parallel after generation feasibility is shared.',checks:['Marketing generally starts campaigns to generate the feasible lead volume.','In parallel, SD discusses options and volume expectations with Business / Sales.','SD explores alternatives such as AI Calling and WhatsApp Blast.'],decision:'Output: coordinated generation and alternative-channel options aligned with Business / Sales; SD discussion is not a prerequisite for Marketing to start.'},
+{title:'Delivery monitoring & recovery',owner:'SD monitors all campaigns, whether organic-only or supported by Marketing.',checks:['Monitor Marketing-generated leads against generation target where applicable.','Monitor leads received in CRM against generated volume.','Monitor lead processing and exceptions.','Monitor Dealer / OEM delivery against delivery target.','Investigate shortfalls, coordinate with Marketing / Technology / NAD as applicable, explore alternatives and update Business / Sales on recovery plans.'],decision:'Output: ongoing performance visibility, RCA and recovery coordination.'}
+];
+function renderCampaignStage(i){const d=campaignStages[i];document.getElementById('campaignStageDetail').innerHTML='<h3>'+d.title+'</h3><p><b>Operating owner / context:</b> '+d.owner+'</p><b>SD actions and checks</b><ul>'+d.checks.map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="detail"><b>Decision / output:</b> '+d.decision+'</div>';document.querySelectorAll('[data-campaign-stage]').forEach(b=>b.classList.toggle('active',+b.dataset.campaignStage===i))}
+document.querySelectorAll('[data-campaign-stage]').forEach(b=>b.addEventListener('click',()=>renderCampaignStage(+b.dataset.campaignStage)));renderCampaignStage(0);
+document.querySelectorAll('[data-campaign-view]').forEach(b=>b.addEventListener('click',()=>{const resp=b.dataset.campaignView==='responsibility';document.getElementById('campaignFlowView').hidden=resp;document.getElementById('campaignResponsibilityView').hidden=!resp;document.querySelectorAll('[data-campaign-view]').forEach(x=>x.classList.toggle('active',x===b))}));
+
+</script></body></html>
